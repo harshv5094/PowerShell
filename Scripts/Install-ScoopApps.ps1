@@ -58,7 +58,8 @@ Write-Host ""
 # ---------------------------------------------------------------------------
 $bucketList = @(
   "extras",
-  "versions"
+  "versions",
+  "nerd-fonts"
 )
 
 Write-Host "Adding buckets..." -ForegroundColor Cyan
@@ -91,7 +92,8 @@ $appList = @(
   "gsudo",
   "mpv",
   "make",
-  "gcc"
+  "gcc",
+  "Maple-Mono-NF"
 )
 
 Write-Host "Total apps queued for installation: $($appList.Count)" -ForegroundColor Yellow
