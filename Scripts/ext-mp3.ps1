@@ -24,7 +24,7 @@ if (Get-Command yt-dlp -ErrorAction SilentlyContinue)
     --embed-metadata `
     --sponsorblock-remove all `
     --parse-metadata "%(title)s:%(title)s" `
-    --parse-metadata "%(uploader)s:%(artist)s" `
+    --parse-metadata "%(artist)s:%(artist)s" `
     --output "$musicDirectory\%(title)s.%(ext)s" `
     $url
 
