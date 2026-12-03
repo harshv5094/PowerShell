@@ -123,18 +123,6 @@ function Copy-ThemeFiles
   }
 }
 
-function Update-Starship
-{
-  param([string]$Theme)
-  $configFile = "$HOME\.config\starship.toml"
-  if ((Get-Command starship -ErrorAction SilentlyContinue) -and (Test-Path $configFile))
-  {
-    $palette = $Theme -replace '-', '_'
-    (Get-Content $configFile) -replace "palette = '.*'", "palette = '$palette'" |
-      Set-Content $configFile
-  }
-}
-
 function Update-VSCode
 {
   param([string]$VSCodeThemeName)
@@ -208,7 +196,6 @@ function Invoke-ThemeSwitch
   }
 
   Copy-ThemeFiles -Theme $theme
-  Update-Starship -Theme $theme
   Update-VSCode -VSCodeThemeName $VSCodeTheme
   Update-Bat -BatTheme $BatTheme
   Update-Emacs -EmacsTheme $EmacsTheme

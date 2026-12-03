@@ -7,10 +7,16 @@ if (Get-Command scoop -ErrorAction SilentlyContinue)
   . ([ScriptBlock]::Create((& scoop-search --hook | Out-String)))
 }
 
-# Starship initialization
-if (Get-Command starship -ErrorAction SilentlyContinue)
-{
-  Invoke-Expression (&starship init powershell)
+# Robbyrussel-style prompt (replaces starship)
+function prompt {
+  $branch = & git rev-parse --abbrev-ref HEAD 2>$null
+
+  $prompt = "➜ $(Split-Path -Leaf (Get-Location)) "
+  if ($branch) {
+    $prompt += "git:($branch) "
+  }
+
+  return $prompt
 }
 
 # FZF options
