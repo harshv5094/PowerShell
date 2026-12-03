@@ -1,36 +1,29 @@
-if (Get-Module -ListAvailable -Name PSReadLine)
-{
-  Import-Module PSReadLine
-  Set-PSReadLineOption -EditMode Emacs
-  Set-PSReadLineOption -BellStyle None
-  Set-PSReadLineKeyHandler -Chord 'Ctrl+d' -Function DeleteChar
-  Set-PSReadLineKeyHandler -Key Tab -Function Complete
-  Set-PSReadLineOption -PredictionSource History
-  # Set-PSReadLineOption -PredictionViewStyle ListView
-} else
-{
-  Write-Host "PSReadLine not found. Installing..." -ForegroundColor Yellow
-  Install-Module -Name PSReadLine -Scope CurrentUser -Force
-  Write-Host "PSReadLine installed successfully." -ForegroundColor Green
+# Import modules directly (inside try/catch) instead of probing with
+# Get-Module -ListAvailable. The latter scans every module path on disk
+# (~200 ms per call) while Import-Module on an already-loaded module is ~4 ms.
 
-  Import-Module PSReadLine
-  Set-PSReadLineOption -EditMode Emacs
-  Set-PSReadLineOption -BellStyle None
+try
+{
+  Import-Module PSReadLine -ErrorAction Stop
+
+  Set-PSReadLineOption -EditMode Emacs -BellStyle None
+  # Predictions need a VT-capable console; skip quietly when output is redirected.
+  try { Set-PSReadLineOption -PredictionSource History } catch { }
   Set-PSReadLineKeyHandler -Chord 'Ctrl+d' -Function DeleteChar
   Set-PSReadLineKeyHandler -Key Tab -Function Complete
-  Set-PSReadLineOption -PredictionSource History
   # Set-PSReadLineOption -PredictionViewStyle ListView
 }
-
-if (Get-Module -ListAvailable -Name PSFzf)
+catch
 {
-  Import-Module PSFzf
-  Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-} else
-{
-  Write-Host "PSFzf not found. Installing..." -ForegroundColor Yellow
-  Install-Module -Name PSFzf -Scope CurrentUser -Force
-  Write-Host "PSFzf installed successfully." -ForegroundColor Green
+  Write-Host "PSReadLine not found. Skipping readline configuration." -ForegroundColor Yellow
+}
 
+try
+{
+  Import-Module PSFzf -ErrorAction Stop
   Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+}
+catch
+{
+  Write-Host "PSFzf not found. Install it with: Install-Module PSFzf -Scope CurrentUser" -ForegroundColor Yellow
 }
